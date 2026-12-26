@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="6dp">
+<LinearLayout android:id="@+id/wi_root" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="@drawable/witem" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="9dp" android:paddingBottom="10dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GEM TIERS"
+        android:textSize="11sp" android:textColor="#9AA0C0" android:maxLines="1" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="5dp">
+        <TextView android:id="@+id/w_gn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="13sp" android:textColor="#FFFFFF" android:lineSpacingExtra="3dp" />
+        <TextView android:id="@+id/w_gr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="end"
+            android:textSize="13sp" android:textColor="#B8BCD4" android:lineSpacingExtra="3dp" />
+    </LinearLayout>
+    <TextView android:id="@+id/w_gy" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp"
+        android:textSize="12sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+</LinearLayout>
+</FrameLayout>
