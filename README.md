@@ -12,7 +12,8 @@ becomes yours.
 - **Free**, no ads, no account, no sign-in.
 - **Almost no internet.** The only thing it ever looks up is share prices over time for the
   investments you hold (Yahoo Finance's daily closes) - only the ticker name goes out. Nothing
-  about you is sent anywhere.
+  about you is sent anywhere. (If you link your phone and your tablet, those two talk to each
+  other - on your own Wi-Fi, with their own key, and nobody else.)
 - **Your data is plain files you own** - simple csv files in a folder called
   `Ratio Vitae` on your phone. Open them in any spreadsheet, back them up,
   sync them, move them to a new phone.
@@ -23,7 +24,9 @@ Five pages - swipe between them.
 
 **Budget**
 - *Left now* - what came in minus what has gone out, at a glance, plus your
-  main account, cash and other accounts.
+  main account, cash and other accounts. The **ring** round it is the money
+  coming in, a colour for each place it comes from; the arc outside is what is
+  left of it.
 - *Coming up* - every bill still to pay on its day, what your account will
   have after each one, and your **lowest point** before the next payday.
 - The **+** button: I spent, Money in, Move money between accounts, a card
@@ -39,16 +42,16 @@ Five pages - swipe between them.
   and **+ Add** makes a **goal** (with a target), a **savings pot**,
   **Roundups** (every purchase rounds up to the next $1, $2, $5 or $10 - on and
   off when you like, added in one tap) or a new **category**.
-- Cash back and interest totals, subscriptions with their yearly total, a
-  grocery list with the prices you last paid, grocery trips with what was in
-  them, and a **PDF of the month**.
+- Cash back and interest totals, subscriptions with their yearly total, and a
+  **PDF of the month**.
 - **Gem tiers**: every amount has a gem and a colour, from Cashmere Sapphire
   down to Black Onyx, with a table at the bottom that shows where you are.
 
 **Stats** - your own categories and subcategories (with icons), spending by
 month, quarter or year as rings and bars, and a search.
 
-**Credit** - your credit scores (Equifax and TransUnion) over time, every card
+**Credit** - your credit scores (Equifax and TransUnion) over time, on a gauge
+that melts from red to purple, every card
 and loan with its rate, minimum and due date, each loan payment split into
 principal and interest, payoff dates at your current payments, which debt to
 pay first, and buy now / pay later plans - each plan its own row, with its
@@ -57,9 +60,9 @@ even payment for all your cards, one step at a time. **Paid off** keeps a list
 of every debt you finished. The **Debt PDF** has it all: cards, loans, plans,
 what went on each card and a month-by-month count.
 
-**Invest** - net worth (and a line of it over time), any investment account
-(TFSA, RRSP, FHSA, crypto, anything) with its value over time, a PDF for each
-one, and goals with a target and a date. Own shares? List them in
+**Invest** - any investment account (TFSA, RRSP, FHSA, crypto, anything) with
+its value over time, a PDF for each one, goals with a target and a date, and
+your net worth (and a line of it over time). Own shares? List them in
 `holdings.csv` and each one shows with its price.
 
 **Health** - your medications in **groups** - morning and night, plus your own
@@ -81,6 +84,12 @@ stock counter, **your own notes** (what happened, any day and hour), and a
   copy per account on your home screen if you like).
 - **Notifications**: bills the day before, a daily pills reminder, and a note
   each time a group is logged.
+- **Your phone and your tablet, the same**: at the bottom of Budget, tap
+  **Link** on both, check that they show the same six numbers, and that's it.
+  From then on they keep each other the same whenever they're on the same
+  Wi-Fi - an entry made on one shows on the other, and money moved on both is
+  counted once each. One phone and one tablet. If a sync app already carries
+  the `Ratio Vitae` folder, use that or the link - not both.
 - **Sideways**: on a wide screen held sideways the pages go two columns.
 - **Refresh**: a button top right reloads everything (it fades once you scroll).
 - **Read it for me**: a photo or screenshot of a receipt fills in the

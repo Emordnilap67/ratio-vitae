@@ -1,14 +1,11 @@
-**New in 3.0:**
+**New in 3.1:**
 
-Alright, so this one's the big debt update, and all.
+Alright, so this one's got your phone and your tablet talking to each other, and all.
 
-- **It starts empty** - it's a blank slate. No bank, no broker, nothing of mine in there. You add your own
-- **Payment plan** - it's on the Credit page. It takes all of your cards and works out an even payment for each one, so your balances land on a nice number. Go up a step and every card gets 5 more. You can save it as a PDF too
-- **Debt PDF** - your cards, your loans, your plans, what went on each card, and the count month by month, all in its own paper
-- **Buy now, pay later done right** - each plan's its own thing now, and its payments go into your months by themselves. Add one, take one off, whatever
-- **Paid off** - when you finish a debt, it goes on a list. It's nice to look at
-- **Groceries** - tap a trip and you can add what was in it, or take the whole trip off
-- **Gem tiers** - there's a table at the bottom of the Budget page and on the widget, so you can see which gem you're at. More colours, too
-- **Your pay comes over** - starting the next month brings your pay with it now, not just the bills
-- **New icon** - and the headings say Bills and loans and Subscriptions now, instead of Fixed and Monthly
-- **Your own shares** - list them in holdings.csv, with any spreadsheet, and each one shows up with its price
+- **Link your phone and your tablet** - it's at the bottom of the Budget page. Tap it on both, check that the six numbers match, and that's it. Put something in on one and it shows up on the other. It's your own Wi-Fi, their own key, no account, no cloud, none of that
+- **The ring makes sense now** - it's the money coming in, with a colour for each place it comes from, and the arc on the outside is what you have left
+- **Credit score colours** - it's one smooth blend now instead of hard bars, red all the way to purple. There's a new band at the top too, Exceptional, for 800 and up
+- **Log pills answers you** - if you already logged that set, it tells you, and when. So you don't log it twice
+- **Investments first** - what your accounts are worth is at the top of Invest now, and your net worth's further down
+- **The groceries page is gone** - I never used it. You can still put a grocery trip in and take one off, and your files stay where they are, and whatnot
+- **Fixed** - the widgets notice it when you change holdings.csv

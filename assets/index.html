@@ -69,6 +69,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   text-shadow:0 0 26px color-mix(in srgb,var(--tier) 65%,transparent)}
 .core .t{font-size:11px;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;color:var(--tier);font-weight:500}
 .cap{margin:2px 0 0;text-align:center;font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+.dkey{font-size:15px;color:var(--plum)}
+.dkn{font-size:13px;color:var(--plumq);max-width:340px;margin:6px auto 0;line-height:1.75}
+.dkn span{white-space:nowrap;margin:0 5px}
+.dkn i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 0}
 .tile{background:color-mix(in srgb,var(--raise) 88%,transparent);border:1px solid var(--line);border-radius:14px;padding:11px 10px 10px;min-width:0}
@@ -261,6 +265,9 @@ html,body{height:100%;overflow:hidden}
 .seg.pv button.on{border-color:color-mix(in srgb,var(--tier,#AFAFFF) 60%,transparent);background:color-mix(in srgb,var(--tier,#AFAFFF) 12%,transparent)}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .quick button{flex:1 1 28%;white-space:nowrap;padding:9px 8px;border-radius:99px;border:1px solid var(--line2);font-size:12.5px;font-weight:600;color:var(--plum);text-align:center}
+.pkdone{margin:0 0 10px;padding:11px 13px;border-radius:14px;font-size:14px;line-height:1.35;color:#87D787;background:color-mix(in srgb,#87D787 11%,transparent);border:1px solid color-mix(in srgb,#87D787 38%,transparent)}
+.quick button[data-preset].on{color:#fff;border-color:#FF5F5F;background:color-mix(in srgb,#FF5F5F 20%,transparent)}
+.pkdone small{display:block;margin-top:3px;font-size:12.5px;color:var(--plum)}
 .pk{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);min-height:56px}
 .pkn{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:4px 0}
 .pkn .box{width:24px;height:24px;flex:none;border-radius:8px;border:2px solid color-mix(in srgb,var(--p) 70%,transparent);display:flex;align-items:center;justify-content:center}
@@ -465,7 +472,6 @@ button.add.del{--c:#FF6B7A}
 .go.ghost{background:none;border:1px solid var(--line2);color:var(--plum);margin-top:8px}
 .goals .gl{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px 0;border-bottom:1px solid var(--line)}.goals .gl .t{display:flex;justify-content:space-between}.goals .gl small{color:var(--mist);font-weight:400}.goals .gl .s{font-size:12px;color:var(--mist);margin-top:4px}
 .nwsvg{width:100%;height:110px;display:block;margin:6px 0}
-.gli .qty{display:flex;align-items:center;gap:8px}.gli .qty button,.gladd{width:30px;height:30px;border-radius:9px;border:1px solid var(--line2);background:none;color:inherit;font-size:17px}.gli .qty em{font-style:normal;min-width:16px;text-align:center}
 #printv{display:none}
 @media print{#printv.hrec td,#printv .pv-l .n{white-space:pre-line}}
 @media print{#printv.hrec{font:9pt/1.32 Calibri,Carlito,"Helvetica Neue",Arial,sans-serif!important;color:#000!important;padding:0!important}
@@ -527,10 +533,6 @@ button.add.del{--c:#FF6B7A}
 #printv h1{font-size:22px;margin:0}#printv .pv-h p{color:#555;margin:2px 0 12px}#printv h2{font-size:14px;margin:14px 0 4px;border-bottom:1.5px solid #333;display:flex;justify-content:space-between}
 #printv table{width:100%;border-collapse:collapse}#printv td{padding:3px 4px;border-bottom:1px solid #ddd;vertical-align:top}#printv .pv-t td:nth-child(even){font-weight:700;text-align:right}#printv .pv-l .a{text-align:right;white-space:nowrap}#printv .pv-l .n{color:#666;font-size:11px}#printv .pv-br{page-break-before:always}}.payo{margin-top:6px;color:var(--mist);font-size:12px}.payc b{color:#fff}.srr span.dim{color:var(--mist);font-weight:400}
 .srhead{display:flex;align-items:center;justify-content:space-between}.srbtn{padding:7px 12px;border-radius:12px;border:1px solid var(--line2);color:var(--plum);font-size:13px;font-weight:600}
-.grt.on{background:color-mix(in srgb,#9BE38F 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#9BE38F 45%,transparent)}
-.gtb{margin:0 0 8px;padding:8px 10px 12px;border-radius:12px;border:1px solid var(--line2)}
-.gx{flex:none;align-self:center;min-width:32px;height:32px;padding:0 9px;border-radius:9px;border:1px solid var(--line2);background:none;color:var(--mist);font-size:16px}
-.gx.on{background:#FF6B7A;border-color:transparent;color:#1A0508;font-weight:700;font-size:13px}
 .planbtn.gdel{border-color:color-mix(in srgb,#FF8F9C 55%,transparent);color:#FF8F9C}
 .srsum{margin:4px 0 8px;font-size:13px;color:var(--mist)}.srsum b{color:inherit;color:#fff}
 .srl{display:flex;flex-direction:column;gap:6px}.srr{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
@@ -717,6 +719,14 @@ b.in{color:#FF9A9A;font-weight:600}
 
 .planbtn.dbt{border-color:color-mix(in srgb,#FF8F9C 55%,transparent);color:#FF8F9C;margin:8px 0 4px}
 
+.planbtn.lnk{border-color:color-mix(in srgb,#6FE0D2 55%,transparent);color:#6FE0D2;margin:12px 0 4px}
+.planbtn.lnk.warn{border-color:color-mix(in srgb,#FFB86B 65%,transparent);color:#FFB86B}
+.lnkcode{font-size:46px;font-weight:300;line-height:1.2;letter-spacing:.16em;text-align:center;color:#6FE0D2;margin:14px 0 6px;padding-left:.16em;font-variant-numeric:tabular-nums}
+.lnkrow{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.lnkrow span{color:var(--mist)}.lnkrow b{font-weight:600;text-align:right}
+.lnktold{margin:4px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.45}
+.lnktold li{padding:8px 2px;border-bottom:1px solid var(--line)}.lnktold small{display:block;color:var(--mist);font-size:11.5px}
+#sheet h3.lnkh{margin:18px 0 2px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);font-weight:600}
 .planbtn.po{border-color:color-mix(in srgb,var(--inc) 55%,transparent);color:var(--inc);margin:8px 0 4px}
 #sheet h2.crh2.poh{color:var(--inc)!important;text-shadow:0 0 24px color-mix(in srgb,var(--inc) 35%,transparent)}
 .hc.pord .t b{color:var(--inc)}
@@ -1500,9 +1510,9 @@ function arcPath(r, f0, f1) {
   const big = (f1 - f0) > 0.5 ? 1 : 0;
   return "M" + x0.toFixed(2) + " " + y0.toFixed(2) + "A" + r + " " + r + " 0 " + big + " 1 " + x1.toFixed(2) + " " + y1.toFixed(2);
 }
-function dial(P, t) {
+function dial(d, t) {
   const R = 124, OUT = 143;
-  let s = "";
+  let s = SPEC;
 
   for (let i = 0; i < 60; i++) {
     const a = i / 60 * 2 * Math.PI - Math.PI / 2, major = i % 15 === 0;
@@ -1514,29 +1524,40 @@ function dial(P, t) {
   s += '<g class="gem" transform="translate(160 160)">' + gemSVG(86, t.hex, 0.5, 1) + '</g>';
   s += '<circle cx="160" cy="160" r="' + R + '" fill="none" stroke="#151A2C" stroke-width="12"/>';
   s += '<circle cx="160" cy="160" r="' + OUT + '" fill="none" stroke="#10142A" stroke-width="3"/>';
-  const tin = P.totalIn > 0 ? P.totalIn : 1;
+  const all = d.list.reduce(function (s, x) { return s + x.c; }, 0) || 1, tin = d.total > 0 ? d.total : 1;
   let f = 0;
-  const cols = {};
-  for (const g of GROUPS) cols[g.key] = g.col;
-  if (P.cols) for (const k in P.cols) cols[k] = P.cols[k];
-  const parts = P.order.filter(function (g) { return g !== "planned" && P.sub[g] > 0; });
-  for (const g of parts) {
-    const f0 = f, f1 = f + P.sub[g] / tin;
+  for (const x of d.list) {
+    const f0 = f, f1 = f + x.c / all, gap = d.list.length > 1 && f1 - f0 > 0.02 ? 0.004 : 0;
     f = f1;
-    if (f0 >= 1) continue;
-    const e = Math.min(f1, 1);
-    const gap = (e - f0) > 0.03 ? 0.004 : 0;
-    s += '<path d="' + arcPath(R, f0 + gap, e - gap) + '" fill="none" stroke="' + (cols[g] || "#9AA0C0") + '" stroke-width="12" stroke-linecap="butt"/>';
+    if (f1 - f0 > 0.0005) s += '<path d="' + arcPath(R, f0 + gap, Math.min(f1 - gap, 0.9995)) + '" fill="none" stroke="' + x.col + '" stroke-width="12" stroke-linecap="butt"/>';
   }
+  const b = Math.min(Math.abs(d.left) / tin, 0.999);
 
-  const b = Math.min(Math.abs(P.bottom) / tin, 0.999);
-
-  const arc = P.bottom < 0 && b > 0 ? arcPath(OUT, 0, Math.max(b, 0.004)) : P.bottom > 0 && b > 0 ? arcPath(OUT, 1 - b, 0.999) : "";
+  const arc = d.left < 0 && b > 0 ? arcPath(OUT, 0, Math.max(b, 0.004)) : d.left > 0 && b > 0 ? arcPath(OUT, 1 - b, 0.999) : "";
   if (arc) s += '<path d="' + arc + '" fill="none" stroke="' + t.hex + '" stroke-opacity=".28" stroke-width="15" stroke-linecap="round"/>' +
     '<path d="' + arc + '" fill="none" stroke="' + t.hex + '" stroke-width="6.5" stroke-linecap="round"/>';
 
   s += '<line x1="160" y1="' + (160 - OUT - 9) + '" x2="160" y2="' + (160 - R + 8) + '" stroke="#ECEFFF" stroke-opacity=".55" stroke-width="1.2"/>';
   return s;
+}
+
+const IN_COLS = ["#5C8DFF", "#A100FF", "#FF00C8", "#00C9A7"], IN_OTHER = "url(#spec)";
+
+const SPEC = '<defs><linearGradient id="spec" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="9" y2="5" spreadMethod="reflect"><stop offset="0" stop-color="#FFFFFF"/>' +
+  '<stop offset=".45" stop-color="#D3D9E3"/><stop offset="1" stop-color="#8D97A8"/></linearGradient></defs>';
+function inPieces(list) {
+  const L = list.filter(function (x) { return x.c > 0; }).sort(function (a, b) { return b.c - a.c; })
+    .map(function (x) { return { n: x.n, c: x.c, col: "" }; });
+  const rest = L.length > 5 ? L.splice(4) : [], free = IN_COLS.slice();
+  const take = function (x, i) { x.col = i >= 0 && free.length ? free.splice(i, 1)[0] : IN_OTHER; };
+  L.forEach(function (x) { if (!x.col) take(x, 0); });
+  if (rest.length) L.push({ n: "Other", c: rest.reduce(function (s, x) { return s + x.c; }, 0), col: IN_OTHER });
+  return L;
+}
+
+function dialKey(d, words, leftWords, t) {
+  return '<p class="cap dkey">' + esc(words) + ' <b>' + money(d.total) + '</b> · <span style="color:' + t.hex + '">' + esc(leftWords) + ' <b>' + money(d.left) + '</b></span></p>' +
+    '<p class="cap dkn">' + d.list.map(function (x) { return '<span><i style="background:' + (x.col === IN_OTHER ? "linear-gradient(125deg,#FFFFFF 15%,#8D97A8 50%,#F4F7FB 80%)" : x.col) + '"></i>' + esc(x.n) + '</span>'; }).join(" ") + '</p>';
 }
 
 let state = { open: store.get("open", {}), full: {}, month: null, cur: "", view: store.get("view", "day") };
@@ -1657,10 +1678,11 @@ function render(dir) {
   const core = live ? "left now" : lines ? "Δ bottom line" : "carried into " + nn.name;
   const big = D.bottom;
   const under = esc(th.name);
-  h += '<section class="hero" aria-label="' + esc(core) + ' ' + money(big) + ', ' + th.name + '"><svg viewBox="0 0 320 320">' + dial(D, th) + '</svg>' +
+  const ring = { list: inPieces(lines ? P.income.map(function (it) { return { n: it.label, c: it.c }; }) : [{ n: "Came in", c: D.totalIn }]),
+    total: D.totalIn, left: D.bottom };
+  h += '<section class="hero" aria-label="' + esc(core) + ' ' + money(big) + ', ' + th.name + '"><svg viewBox="0 0 320 320">' + dial(ring, th) + '</svg>' +
     '<div class="core"><div class="k">' + esc(core) + '</div><div class="v">' + money(big) + '</div><div class="t">' + under + '</div></div></section>';
-  h += '<p class="cap">' + (live ? "goes down each time you tap a bill and press Paid" : lines ? "ring = total in · arcs = where it went · outer arc = the bottom line"
-    : "ring = total in · arc = total out · outer arc = what carried") + '</p>';
+  h += dialKey(ring, live || month > cur ? "coming in" : "came in", live ? "left now" : "left", t);
 
   MAIN = P.main;
   const macct = isNow ? P.main + " now" : month < cur ? P.main + " at close" : P.main;
@@ -1687,7 +1709,7 @@ function render(dir) {
   if (live) { part("cb", "Cash back", earnRows(rows, month, "cb")); part("it", "Interest", earnRows(rows, month, "it")); }
   part("subs", "Subscriptions", subsRow(parseCSV(readFile("budget_log.csv")), month));
   if (month === lastPeriod(rows) && lines) part("next", "Start " + nn.name, '<div class="r tap" data-nstart="1"><div class="l">Start ' + esc(nn.name) + ' ›<small>the next pay period - your income and bills come over</small></div><div class="a">+</div></div>');  if (isNow && !P.balance && prev) part("carry", "Carry " + monthName(prev).name + " over", '<div class="r tap" data-ncarry="' + esc(prev) + '"><div class="l" style="color:var(--gold)">Carry ' + esc(monthName(prev).name) + ' over ›<small>its balance comes in, and what it has not paid yet moves here</small></div><div class="a">→</div></div>');
-  part("glist", "Groceries", groceryRow(month));            part("pdf", "PDF of this month", pdfRow(month));             slim = slimHTML(parts, live);
+  part("pdf", "PDF of this month", pdfRow(month));             slim = slimHTML(parts, live);
   if (slim) h += '<section class="slim">' + slim + '</section>';
 
   if (shut) {
@@ -1775,6 +1797,7 @@ function render(dir) {
   h += gemTableHTML(month, live ? [[P.balance ? P.main + " now" : "", P.balance ? P.balance.c : null], ["left now", P.leftNow], ["after the bills", P.bottom]]
     : [[lines ? "bottom line" : shut ? "left at close" : "", D.bottom]]);
 
+  h += linkRow();
   const now = new Date();
   h += '<p class="foot">budget_log.csv · read ' + now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) +
     ' · <button id="again">read again</button></p>';
@@ -2280,7 +2303,7 @@ function undoLast() {
     else r = previewApply(inverseOps(lastWrite.ops));
     lastWrite = null;
     toast(r === "ok" ? "Taken back" : r, false, r !== "ok");
-    render(); renderHealth(); renderCredit(); renderInvest(); groceryRedraw();
+    render(); renderHealth(); renderCredit(); renderInvest();
     return;
   }
   const wasPills = lastWrite.name === "pills_taken.csv";
@@ -2321,9 +2344,24 @@ function setList(key, dayStr) {
 let pick = null;
 function openPick() {
   const now = new Date(), slot = (now.getHours() >= 18 || now.getHours() < DAY_ROLL_HOUR) ? "pm" : "am";
-  pick = { back: 0, sel: {}, grp: slot };
-  for (const x of setList(slot, iso(HD.today))) pick.sel[x.m.name] = x.amount;
+  pick = { back: 0, sel: {}, grp: slot, hand: false };
+  pickSet();
   renderPick();
+}
+
+function pickSet() {
+  pick.sel = {}; pick.hand = false;
+  if (pick.grp) for (const x of setList(pick.grp, iso(addDays(HD.today, -pick.back)))) pick.sel[x.m.name] = x.amount;
+}
+
+function pickDone(dstr, S) {
+  const grp = pick.grp && (HD.GR || []).filter(function (x) { return x.key === pick.grp; })[0];
+  if (!grp) return "";
+  const list = groupList(grp, HD.M, HD.taken), got = list.map(function (x) { return takenIn(S, x.m.name, grp.key, x.amount); });
+  if (!list.length || got.some(function (t) { return !t; })) return "";
+  const at = got.map(function (t) { return clock(t.time); }).filter(function (t, i, a) { return a.indexOf(t) === i; });
+  return '<div class="pkdone">✓ <b>' + esc(grp.name) + (grp.own ? "" : " set") + ' already logged</b> for ' + (pick.back ? "yesterday, " : "today, ") + esc(shortDate(dateOf(dstr))).replace(/ /g, "&nbsp;") + '<small>' +
+    (at.length === 1 ? "at " + at[0] + " · " : "") + list.map(function (x, i) { return esc(x.m.name.split(" ")[0]) + "&nbsp;" + g(num(got[i].amount)) + (at.length === 1 ? "" : " at " + clock(got[i].time)); }).join(" · ") + '</small></div>';
 }
 function renderPick() {
   const day = addDays(HD.today, -pick.back), dstr = iso(day);
@@ -2335,6 +2373,8 @@ function renderPick() {
   h += '<div class="quick">' + (HD.GR || []).map(function (grp) {
     return '<button data-preset="' + esc(grp.key) + '"' + (pick.grp === grp.key ? ' class="on"' : "") + '>' + (grp.time === "night" ? "☾ " : grp.time === "any" ? "◷ " : "☀ ") + esc(grp.name) + (grp.own ? "" : " set") + '</button>';
   }).join("") + '<button data-preset="none">Clear</button><button class="pgnew" data-pgnew="1">+ New group</button></div>';
+  const done = pickDone(dstr, S);
+  h += done;
 
   const list = HD.M.filter(function (m) { return m.status === "active" && !m.shot; })
     .concat(HD.M.filter(function (m) { return m.status === "active" && m.shot; }), HD.M.filter(function (m) { return m.status !== "active"; }));
@@ -2354,7 +2394,7 @@ function renderPick() {
     h += '</div>';
   }
   const n = Object.keys(pick.sel).length;
-  h += '<button class="go" data-logpick="1"' + (n ? "" : " disabled") + '>' + (n ? "Log " + n + (n === 1 ? " medication" : " medications") : "Pick what you took") +
+  h += '<button class="go" data-logpick="1"' + (n ? "" : " disabled") + '>' + (n ? "Log " + n + (n === 1 ? " medication" : " medications") : done ? "Already logged" : "Pick what you took") +
     (pick.back ? " for yesterday" : "") + '</button>';
   openSheet(h);
 }
@@ -2367,7 +2407,7 @@ function logPick() {
 
   const grp = pick.grp && pick.grp.indexOf("g:") === 0 ? (HD.GR || []).filter(function (x) { return x.key === pick.grp; })[0] : null, inG = {};
   if (grp) groupList(grp, HD.M, HD.taken).forEach(function (x) { inG[x.m.name] = x.note; });
-  if (set === "am" || set === "pm" || grp) setList(set, day).forEach(function (x) { if (PART_NOTE.test(x.note || "")) inG[x.m.name] = x.note; });
+  if (set === "am" || set === "pm" || grp) setList(set, day).forEach(function (x) { if (PART_NOTE.test(x.note || "") || CARD_NOTE.test(x.note || "")) inG[x.m.name] = x.note; });
   for (const m of HD.M) if (pick.sel[m.name] !== undefined) { lines.push(takenRow(day, time, m, pick.sel[m.name], [inG[m.name], late].filter(Boolean).join(" - "))); names.push(m.name.split(" ")[0]); }
   if (!lines.length) return;
   closeSheet();
@@ -2692,7 +2732,7 @@ function openSheet(html) {
 const MH_PAL = ["#8FB4FF", "#FF9A9A", "#8FE3A0", "#87D7FF", "#FFB86B", "#C9A7FF", "#FF8FC8", "#E8C25A", "#6FE0D2", "#AFAFFF"];
 const MH_FIX = { "i spent money": "#FF9A9A", "money came in": "#8FE3A0", "move my money": "#87D7FF", "my accounts": "#8FB4FF", "count my cash": "#9BE38F",
   "overdraft cover and credit line": "#E8C25A", "i borrowed money": "#FFB86B", "plan something": "#D9D2A0", "add to this list": "#AFAFFF", "subscriptions": "#C9A7FF",
-  "search": "#87D7FF", "grocery list": "#9BE38F", "import": "#AFAFFF", "your categories": "#AFAFFF", "roundups": "#FFB86B", "blood pressure": "#FF8F8F",
+  "search": "#87D7FF", "import": "#AFAFFF", "your categories": "#AFAFFF", "roundups": "#FFB86B", "blood pressure": "#FF8F8F",
   "temperature": "#FFB86B", "add a medication": "#FF8FC8", "cash back came in": "#8FE3A0", "interest came in": "#6FE0D2" };
 function mhColour(text) {
   const t = String(text || "").replace(/[^A-Za-z0-9 &'.+-]/g, "").trim(), k = t.toLowerCase();
@@ -2710,6 +2750,8 @@ function mhColour(text) {
   return MH_PAL[h % MH_PAL.length];
 }
 function closeSheet() { if (typeof fileQ !== "undefined" && fileQ && fileQ.length) setTimeout(function () { if (fileQ.length && !sheetOpen()) nextFile(); }, 400);
+  if (linkLate) { linkLate = false; setTimeout(function () { if (sheetOpen()) linkLate = true; else linkLoad(); }, 60); }
+  if (lk) { lk = null; clearInterval(linkClock); linkDo("close"); }
   $("sheet").classList.add("hidden"); $("sheet").classList.remove("money"); $("scrim").classList.add("hidden"); pick = null; ms = null; cm = null; up = null; cy = null; shotWait = null; iv = null; pg = null; dz = null; }
 function sheetOpen() { return !$("sheet").classList.contains("hidden"); }
 
@@ -2751,15 +2793,15 @@ document.addEventListener("click", function (e) {
   if (e.target.id === "fab" || q("#fab")) { if (pageNow() === 0) openMoney(); else if (pageNow() === HEALTH && HD) openPick(); return; }
   if (e.target.id === "scrim") { closeSheet(); return; }
   if (!pick && !q("#sheet")) return;
-  if ((b = q("[data-back]"))) { pick.back = +b.getAttribute("data-back"); renderPick(); return; }
+  if ((b = q("[data-back]"))) { const d = +b.getAttribute("data-back"); if (d !== pick.back) { pick.back = d; if (!pick.hand) pickSet(); } renderPick(); return; }
   if ((b = q("[data-preset]"))) {
     const p = b.getAttribute("data-preset");
-    pick.sel = {}; pick.grp = p === "none" ? "" : p;
-    if (p !== "none") for (const x of setList(p, iso(addDays(HD.today, -pick.back)))) pick.sel[x.m.name] = x.amount;
+    pick.grp = p === "none" ? "" : p; pickSet();
     renderPick(); return;
   }
   if ((b = q("[data-pk]"))) {
     const name = b.getAttribute("data-pk"), m = HD.M.filter(function (x) { return x.name === name; })[0];
+    pick.hand = true;
     if (pick.sel[name] !== undefined) delete pick.sel[name];
     else { const now = new Date(); pick.sel[name] = usual(m, (now.getHours() >= 18 || now.getHours() < DAY_ROLL_HOUR) ? "pm" : "am", HD.taken); }
     renderPick(); return;
@@ -2767,6 +2809,7 @@ document.addEventListener("click", function (e) {
   if ((b = q("[data-inc]")) || (b = q("[data-dec]"))) {
     const up = b.hasAttribute("data-inc"), name = b.getAttribute(up ? "data-inc" : "data-dec");
     const m = HD.M.filter(function (x) { return x.name === name; })[0], step = m.strength / 2;
+    pick.hand = true;
     pick.sel[name] = Math.max(step, Math.min(m.strength * 12, +(pick.sel[name] + (up ? step : -step)).toFixed(4)));
     renderPick(); return;
   }
@@ -4406,13 +4449,10 @@ function mmMonthHTML(month, D, shut) {
   const S = statsRange([month], D), inC = S.income.total, outC = S.expense.total;
   const net = inC - outC, t = tier(net, month);
   document.documentElement.style.setProperty("--tier", t.hex);
-  const cols = {};
-  S.expense.list.forEach(function (c) { cols[c.name] = catLook(D, "expense", c.name).col; });
-  const Dl = { totalIn: inC, order: S.expense.list.map(function (c) { return c.name; }), sub: {}, bottom: net, cols: cols };
-  S.expense.list.forEach(function (c) { Dl.sub[c.name] = c.c; });
-  let h = '<section class="hero" aria-label="in less out ' + money(net) + '"><svg viewBox="0 0 320 320">' + dial(Dl, t) + '</svg>' +
+  const ring = { list: inPieces(S.income.list.map(function (c) { return { n: c.name, c: c.c }; })), total: inC, left: net };
+  let h = '<section class="hero" aria-label="in less out ' + money(net) + '"><svg viewBox="0 0 320 320">' + dial(ring, t) + '</svg>' +
     '<div class="core"><div class="k">Δ in − out</div><div class="v">' + money(net) + '</div><div class="t">' + esc(t.name) + '</div></div></section>';
-  h += '<p class="cap">ring = money in · arcs = your categories · from Money Manager</p>';
+  h += dialKey(ring, "came in", "left", t);
   h += '<section class="tiles"><div class="tile"><div class="k">Σ In</div><div class="v" style="color:var(--inc)">' + money(inC) + '</div><div class="s">Money Manager</div></div>' +
     '<div class="tile"><div class="k">Σ Out</div><div class="v" style="color:var(--exp)">' + money(outC) + '</div><div class="s">Money Manager</div></div>' +
     '<div class="tile"><div class="k">Closed</div><div class="v" style="color:' + (shut ? tier(shut.left || 0, month).hex : "var(--mist)") + '">' + (shut ? money(shut.left || 0) : "—") + '</div><div class="s">' +
@@ -4440,9 +4480,17 @@ function mmGroupsHTML(month, D) {
   return h;
 }
 
-const SCORE_BANDS = [[559, "Poor", 203], [659, "Fair", 214], [724, "Good", 220], [759, "Very Good", 84]], SCORE_TOP = ["Excellent", 33];
+const SCORE_BANDS = [[559, "Poor"], [659, "Fair"], [724, "Good"], [759, "Very Good"], [799, "Excellent"], [900, "Exceptional"]];
+
+const SCORE_STOPS = [[300, "#FF2D3F"], [500, "#FF3B3B"], [605, "#FF8A1F"], [670, "#FFC21A"], [712, "#FFD02E"], [745, "#2FD66B"], [780, "#2F8BFF"], [840, "#A64DFF"], [900, "#B95CFF"]];
 const BUREAU_COL = { equifax: x256(196), transunion: x256(39) };
-function scoreBand(v) { for (const b of SCORE_BANDS) if (v <= b[0]) return { name: b[1], col: x256(b[2]) }; return { name: SCORE_TOP[0], col: x256(SCORE_TOP[1]) }; }
+function scoreCol(v) {
+  const S = SCORE_STOPS, x = Math.max(S[0][0], Math.min(S[S.length - 1][0], v));
+  let i = 1; while (x > S[i][0]) i++;
+  const a = S[i - 1], b = S[i], k = (x - a[0]) / (b[0] - a[0]);
+  return "#" + [1, 3, 5].map(function (n) { const p = parseInt(a[1].substr(n, 2), 16), q = parseInt(b[1].substr(n, 2), 16); return ("0" + Math.round(p + (q - p) * k).toString(16)).slice(-2); }).join("").toUpperCase();
+}
+function scoreBand(v) { const b = SCORE_BANDS.find(function (y) { return v <= y[0]; }) || SCORE_BANDS[SCORE_BANDS.length - 1]; return { name: b[1], col: scoreCol(v) }; }
 function utilCol(p) { return p === null ? "var(--mist)" : p >= 50 ? x256(203) : p >= 30 ? x256(220) : x256(114); }
 function whenLabel(s) { const p = String(s).split("-"); return MSHORT[+p[1] - 1] + (p[2] ? " " + (+p[2]) : "") + " '" + p[0].slice(2); }
 
@@ -4461,16 +4509,15 @@ function payoffText(r) {
   return Math.round(n) + " months, about " + MSHORT[end.getMonth()] + " " + end.getFullYear();
 }
 function gauge(v, bureau) {
-  const lo = 300, hi = 900, R = 62, cx = 80, cy = 78;
+  const lo = 300, hi = 900, R = 62, cx = 80, cy = 78, N = 120;
   const pt = function (x) { const a = Math.PI * (1 - (x - lo) / (hi - lo)); return [cx + R * Math.cos(a), cy - R * Math.sin(a)]; };
-  const arc = function (a, b, col, w, op) {
-    const p = pt(a), q = pt(b);
-    return '<path d="M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'A' + R + ' ' + R + ' 0 0 1 ' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-opacity="' + op + '"/>';
-  };
+  const xy = function (x) { const p = pt(x); return p[0].toFixed(2) + ' ' + p[1].toFixed(2); };
+  const step = (hi - lo) / N;
   let s = '<svg viewBox="0 0 160 92" class="gauge" aria-hidden="true">';
-  let from = lo;
-  for (const b of SCORE_BANDS.concat([[hi, SCORE_TOP[0], SCORE_TOP[1]]])) { s += arc(from, Math.min(b[0], hi), x256(b[2]), 7, .28); from = b[0]; }
-  if (v) { s += arc(lo, Math.min(v, hi), scoreBand(v).col, 7, 1); const p = pt(v); s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="#05070F" stroke="' + scoreBand(v).col + '" stroke-width="2.5"/>'; }
+  s += '<circle cx="' + pt(lo)[0] + '" cy="' + pt(lo)[1] + '" r="3.5" fill="' + scoreCol(lo) + '"/><circle cx="' + pt(hi)[0] + '" cy="' + pt(hi)[1] + '" r="3.5" fill="' + scoreCol(hi) + '"/>';
+  for (let i = 0; i < N; i++) { const a = lo + i * step, b = Math.min(hi, a + step * 1.6);
+    s += '<path d="M' + xy(a) + 'A' + R + ' ' + R + ' 0 0 1 ' + xy(b) + '" fill="none" stroke="' + scoreCol(a + step / 2) + '" stroke-width="7"/>'; }
+  if (v) { const p = pt(v); s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6.5" fill="#05070F" stroke="#FFFFFF" stroke-width="2.5"/><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.8" fill="' + scoreCol(v) + '"/>'; }
   return s + '</svg>';
 }
 function scoreChart(rows) {
@@ -4675,7 +4722,7 @@ function renderInvest() {
   nwLog(NW);
   try { ilDaily(rows, cashC, total, FX); pxFetch(rows.filter(function (r) { return r.shares > 0; }).map(function (r) { return { t: r.t, cur: r.cur }; })); } catch (e) {   }
   let ilH = ""; try { ilH = ilAccountsHTML(); } catch (e) { ilH = ""; }
-  h += netWorthHTML(total) + nwChartHTML() + allInvHTML(total) + ilH + goalsHTML(NW);
+  h += allInvHTML(total) + ilH + goalsHTML(NW) + netWorthHTML(total) + nwChartHTML();
   if (!H.length) h += '<p class="tabhint">Own shares? List them in holdings.csv in the Ratio Vitae folder (ticker, name, price, shares, category, target, currency) - any spreadsheet opens it - and they show here one by one.</p>';
   else {
   h += '<div class="sec">Holdings</div>';
@@ -6295,6 +6342,7 @@ function nwNumbers(rdspC) {
 }
 
 function nwLog(n) {
+  if (linkReading) return;
   const F = rawFile("networth_log.csv");
   if (!F.ok) return;
   const today = iso(new Date()), last = F.rows[F.rows.length - 1];
@@ -6935,183 +6983,15 @@ document.addEventListener("click", function (e) {
   setTimeout(function () { if (N && N.printPdf) { try { N.printPdf(title); return; } catch (er) {   } } window.print(); }, 120);
 });
 
-let gq = "", gr = { open: "", del: "", older: false, other: false, on: "", n: "", q: "1", p: "", newl: false, ln: "", lp: "", ls: "Walmart" };
 const GCHAN = [["instore", "In store"], ["delivery", "Delivery"], ["pickup", "Pickup"]];
-function groceryBought() {
-  const by = {};
-  for (const r of rawFile("grocery_items.csv").rows) {
-    const k = String(r.item || "").trim(); if (!k) continue;
-    const q = num(r.qty) || 1, each = r.each ? cents(r.each) : r.amount ? Math.round(cents(r.amount) / q) : 0;
-    const o = by[k] || (by[k] = { item: k, n: 0, d: "", each: 0, pd: "", store: "" });
-    o.n++;
-    if ((r.date || "") >= o.d) { o.d = r.date || ""; o.store = (r.store || "").trim(); }
-    if (each && (r.date || "") >= o.pd) { o.pd = r.date || ""; o.each = each; }
-  }
-  return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.n - a.n; });
-}
-function gTrips() {
-  return rawFile("groceries_trips.csv").rows.filter(function (r) { return String(r.store || "").trim(); }).sort(function (a, b) {
-    const x = a.date || a.month, y = b.date || b.month; return x < y ? 1 : x > y ? -1 : 0; });
-}
 function gTrip(raw) { return rawFile("groceries_trips.csv").rows.filter(function (r) { return r.raw === raw; })[0] || null; }
 function gItems(t) { return rawFile("grocery_items.csv").rows.filter(function (r) { return r.date === t.date && String(r.store || "").trim() === String(t.store || "").trim(); }); }
 function gChan(c) { const f = GCHAN.filter(function (x) { return x[0] === String(c || "").trim().toLowerCase(); })[0]; return f ? f[1] : (c || "In store"); }
 function gDay(t) { const d = dateOf(t.date); return d ? shortDate(d) : (t.date || t.month); }
 function gN(n) { return n + (n === 1 ? " grocery" : " groceries"); }
-function glLine(o) { return rawFile("grocery_list.csv").head.map(function (h) { return o[h] === undefined ? "" : o[h]; }).join(",") + "\n"; }
-function groceryRow(month) {
-  const L = rawFile("grocery_list.csv").rows, T = rawFile("groceries_trips.csv").rows.filter(function (r) { return r.month === month && String(r.store || "").trim(); });
-  const tot = L.reduce(function (s, r) { return s + cents(r.each) * (num(r.qty) || 1); }, 0);
-  return '<div class="r tap" data-glist="1"><div class="l">groceries ›<small>' + (T.length ? T.length + " trip" + (T.length === 1 ? "" : "s") + " this period · " : "") +
-    (L.length ? L.length + " on the list, about " + money(tot) : "the list is empty") + ' · add or delete groceries</small></div><div class="a">' + (L.length ? money(tot) : "") + '</div></div>';
-}
-function gTripHTML(t) {
-  const it = gItems(t), open = gr.open === t.raw;
-  let h = '<div class="srr tap grt' + (open ? " on" : "") + '" data-gtrip="' + esc(t.raw) + '"><div><b>' + esc(t.store) + ' · ' + esc(gDay(t)) + '</b><small>' + esc(gChan(t.channel)) + ' · ' +
-    (it.length ? gN(it.length) : "no groceries in it yet") + '</small></div><span>' + money(cents(t.total)) + '</span></div>';
-  if (!open) return h;
-  h += '<div class="gtb"><div class="lbl">The store</div><div class="chips">' + STORES.concat(STORES.indexOf(t.store) < 0 ? [t.store] : []).map(function (s) {
-    return '<button data-gstore="' + esc(s) + '" class="' + (t.store === s ? "on" : "") + '" style="--c:#9BE38F">' + esc(s) + '</button>'; }).join("") +
-    '<button data-gother="1" class="' + (gr.other ? "on" : "") + '">Another store…</button></div>';
-  if (gr.other) h += '<label class="fld"><span>Which store</span><input id="gs_o" type="text" maxlength="40" autocomplete="off" placeholder="Superstore" value="' + esc(gr.on) + '"></label>' +
-    '<button class="go ghost" data-gstoreo="1">Change the store</button>';
-  h += '<div class="lbl">How it came</div><div class="chips">' + GCHAN.map(function (c) { return '<button data-gchan="' + c[0] + '" class="' + (String(t.channel || "").trim().toLowerCase() === c[0] ? "on" : "") + '">' + c[1] + '</button>'; }).join("") + '</div>';
-  h += '<div class="lbl">What was in it' + (it.length ? " · " + it.length : "") + '</div><div class="srl">';
-  let sum = 0, nop = 0;
-  for (const r of it) {
-    const q = num(r.qty) || 1, am = r.amount ? cents(r.amount) : r.each ? Math.round(cents(r.each) * q) : 0, d = gr.del === r.raw;
-    if (am) sum += am; else nop++;
-    h += '<div class="srr gli"><div><b>' + esc(r.item) + '</b><small>' + esc(g(q)) + (r.each ? " × " + money(cents(r.each)) : "") + (am ? " = " + money(am) : /no price/i.test(r.note || "") ? "" : " · no price") +
-      (r.note ? " · " + esc(dashes(r.note)) : "") + '</small></div><button class="gx' + (d ? " on" : "") + '" data-gidel="' + esc(r.raw) + '" aria-label="delete">' + (d ? "Delete" : "×") + '</button></div>';
-  }
-  if (!it.length) h += '<div class="plan dim">Nothing in it yet - add what you bought below</div>';
-  h += '</div>';
-  if (it.length) h += '<div class="srsum">' + (sum ? "The ones with a price add up to <b>" + money(sum) + "</b> · the trip before tax " + money(cents(t.subtotal)) : "") +
-    (nop ? (sum ? " · " : "") + nop + " without a price" : "") + '</div>';
-  const B = groceryBought(), hit = B.filter(function (x) { return x.item.toLowerCase() === gr.n.trim().toLowerCase(); })[0];
-  h += '<div class="lbl">+ Add a grocery</div><label class="fld"><span>What it is</span><input id="gi_n" type="text" maxlength="80" autocomplete="off" list="gnames" placeholder="LOVO Large White Eggs (18)" value="' + esc(gr.n) + '"></label>' +
-    '<datalist id="gnames">' + B.map(function (x) { return '<option value="' + esc(x.item) + '">'; }).join("") + '</datalist>' +
-    '<div class="f2">' + fld("How many", "gi_q", gr.q, "decimal", "1") + fld("Price each (if you know it)", "gi_p", gr.p, "decimal", hit && hit.each ? c2(hit.each) : "0.00") + '</div>' +
-    '<button class="go cy" data-giadd="1">+ Add it to this trip</button>';
-  if (t.month === state.cur) h += '<button class="planbtn gdel" data-gtripdel="' + esc(t.raw) + '">✕ Delete this trip<small>it never happened - you see everything that changes first</small></button>';
-  else h += '<p class="tabhint">From ' + esc(monthName(t.month).name) + ' - a closed pay period, so the trip and its money stay. Its groceries and store can still change.</p>';
-  return h + '</div>';
-}
-function groceryHTML() {
-  const L = rawFile("grocery_list.csv").rows, B = groceryBought();
-  const all = gTrips(), cur = all.filter(function (t) { return t.month === state.cur; }), shown = gr.older ? all.slice(0, 40) : cur;
-  let h = '<div class="lbl">' + (gr.older ? "Every trip · newest first" : "Trips this pay period") + '</div><div class="srl">';
-  if (!shown.length) h += '<div class="plan dim">No grocery trip yet this pay period</div>';
-  shown.forEach(function (t) { h += gTripHTML(t); });
-  h += '</div><button class="planbtn" data-gnewtrip="1">+ A new grocery trip<small>the store and what it cost - then tap it here to add its groceries</small></button>';
-  if (all.length > cur.length) h += '<button class="planbtn" data-golder="1">' + (gr.older ? "Only this pay period" : "Older trips · " + (all.length - cur.length)) + '</button>';
-  const tot = L.reduce(function (s, r) { return s + cents(r.each) * (num(r.qty) || 1); }, 0);
-  h += '<div class="lbl" style="margin-top:14px">Grocery list</div><div class="srsum"><b>' + (L.length ? "About " + money(tot) : "Nothing on it yet") + '</b>' + (L.length ? " · before tax, delivery and tip · at the last prices" : "") + '</div><div class="srl">';
-  for (const r of L) h += '<div class="srr gli"><div><b>' + esc(r.item) + '</b><small>' + (cents(r.each) ? money(cents(r.each)) + ' each' : "no price yet") + (r.store ? " · " + esc(r.store) : "") +
-    '</small></div><span class="qty"><button data-glq="' + esc(r.raw) + '|-1">−</button><em>' + esc(g(num(r.qty) || 1)) + '</em><button data-glq="' + esc(r.raw) + '|1">+</button></span></div>';
-  h += '</div>' + (L.length ? '<button class="go ghost" data-glclear="1">Clear the list (after the trip)</button>' : "");
-  if (!gr.newl) h += '<button class="planbtn" data-glnew="1">+ One you haven\'t bought before<small>its name, a price if you know it, the store</small></button>';
-  else {
-    h += '<div class="gtb"><label class="fld"><span>What it is</span><input id="gl_n" type="text" maxlength="80" autocomplete="off" placeholder="Cheesecake bar cake" value="' + esc(gr.ln) + '"></label>' +
-      fld("Price each (if you know it)", "gl_p", gr.lp, "decimal", "0.00") + '<div class="lbl">The store</div><div class="chips">' +
-      STORES.map(function (s) { return '<button data-glstore="' + esc(s) + '" class="' + (gr.ls === s ? "on" : "") + '" style="--c:#9BE38F">' + esc(s) + '</button>'; }).join("") + '</div>' +
-      '<button class="go cy" data-glsave="1">+ Put it on the list</button><button class="go ghost" data-glnew="0">Never mind</button></div>';
-  }
-  h += '<div class="lbl" style="margin-top:12px">Bought before</div><label class="fld"><span>Find</span><input id="gq" type="text" autocomplete="off" placeholder="pizza" value="' + esc(gq) + '"></label><div class="srl">';
-  const q = gq.trim().toLowerCase(), on = {};
-  L.forEach(function (r) { on[r.item] = 1; });
-  B.filter(function (x) { return !q || x.item.toLowerCase().indexOf(q) >= 0; }).slice(0, 60).forEach(function (x) {
-    h += '<div class="srr"><div><b>' + esc(x.item) + '</b><small>' + (x.each ? money(x.each) : "no price yet") + ' · last ' + esc(x.d ? isoShort(x.d) + " " + x.d.slice(0, 4) : "") +
-      (x.store ? " · " + esc(x.store) : "") + ' · bought ' + x.n + 'x</small></div>' +
-      (on[x.item] ? '<span class="dim">on the list</span>' : '<button class="gladd" data-gladd="' + esc(x.item) + '|' + x.each + '|' + esc(x.store) + '">+</button>') + '</div>';
-  });
-  return h + '</div>';
-}
-function openGrocery() {
-  gr = { open: "", del: "", older: false, other: false, on: "", n: "", q: "1", p: "", newl: false, ln: "", lp: "", ls: "Walmart" };
-  openSheet('<div class="grab"></div><h2 class="mh">Groceries</h2><div id="glbody">' + groceryHTML() + '</div>');
-}
-function groceryRedraw() { const b = $("glbody"); if (b) { const y = $("sheet").scrollTop; b.innerHTML = groceryHTML(); $("sheet").scrollTop = y; } }
-document.addEventListener("input", function (e) {
-  const id = e.target.id, v = e.target.value;
-  if (id === "gq") { gq = v; groceryRedraw(); const i = $("gq"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } return; }
-  if (id === "gi_n") gr.n = v; else if (id === "gi_q") gr.q = v; else if (id === "gi_p") gr.p = v; else if (id === "gs_o") gr.on = v;
-  else if (id === "gl_n") gr.ln = v; else if (id === "gl_p") gr.lp = v;
-});
-
-function gTripSet(t, ch) {
-  const G = rawFile("groceries_trips.csv"), I = rawFile("grocery_items.csv"), nw = setFields(t, G.head, ch), ops = [{ f: "groceries_trips.csv", op: "replace", old: t.raw, rows: nw }];
-  if (ch.store) gItems(t).forEach(function (r) { ops.push({ f: "grocery_items.csv", op: "replace", old: r.raw, rows: setFields(r, I.head, { store: ch.store }) }); });
-  if (nw === t.raw) return;
-  if (applyOps(ops)) { gr.open = nw; gr.other = false; toast(ch.store ? "Store · " + ch.store + (ops.length > 1 ? " · its " + gN(ops.length - 1) + " too" : "") : "Now · " + gChan(ch.channel), true, false); render(); groceryRedraw(); }
-}
 document.addEventListener("click", function (e) {
-  let b;
-  if (e.target.closest("[data-glist]")) { openGrocery(); return; }
-  if ((b = e.target.closest("[data-gtripdel]"))) { const raw = b.getAttribute("data-gtripdel"); openMoney(function (m) { m.type = "trip"; m.trip = raw; }); return; }
-  if (!$("glbody")) return;
-  if ((b = e.target.closest("[data-gtrip]"))) { const raw = b.getAttribute("data-gtrip"); gr.open = gr.open === raw ? "" : raw; gr.del = ""; gr.other = false; gr.n = ""; gr.q = "1"; gr.p = ""; groceryRedraw(); return; }
-  if (e.target.closest("[data-golder]")) { gr.older = !gr.older; groceryRedraw(); return; }
-  if (e.target.closest("[data-gnewtrip]")) { openMoney(function (m) { m.what = "@groceries"; }); return; }
-  if (e.target.closest("[data-gother]")) { gr.other = !gr.other; groceryRedraw(); return; }
-  const t = gr.open ? gTrip(gr.open) : null;
-  if ((b = e.target.closest("[data-gstore]")) && t) { gTripSet(t, { store: clean(b.getAttribute("data-gstore")) }); return; }
-  if (e.target.closest("[data-gstoreo]") && t) { const s = clean(gr.on); if (!s) { toast("Type the store's name", false, true); return; } gTripSet(t, { store: s }); return; }
-  if ((b = e.target.closest("[data-gchan]")) && t) { gTripSet(t, { channel: b.getAttribute("data-gchan") }); return; }
-  if ((b = e.target.closest("[data-gidel]"))) {
-    const raw = b.getAttribute("data-gidel");
-    if (gr.del !== raw) { gr.del = raw; groceryRedraw(); return; }
-    const r = rawFile("grocery_items.csv").rows.filter(function (x) { return x.raw === raw; })[0];
-    gr.del = "";
-    if (r && applyOps([{ f: "grocery_items.csv", op: "delete", old: raw, after: lineBefore("grocery_items.csv", raw) }])) toast("Deleted · " + r.item, true, false);
-    groceryRedraw(); return;
-  }
-  if (e.target.closest("[data-giadd]") && t) {
-    const I = rawFile("grocery_items.csv");
-    if (!I.ok) { toast("grocery_items.csv was not found in the Ratio Vitae folder", false, true); return; }
-    const name = clean(gr.n), q = num(gr.q || "1"), each = gr.p.trim() ? cents(gr.p) : 0;
-    if (!name) { toast("Say what it is", false, true); return; }
-    if (!(q > 0)) { toast("How many - a number above 0", false, true); return; }
-    if (gr.p.trim() && !(each > 0)) { toast("The price - like 4.98, or leave it empty", false, true); return; }
-    const now = new Date(), o = { month: t.month, date: t.date, store: String(t.store).trim(), item: name, qty: g(q), each: each ? c2(each) : "", amount: each ? c2(Math.round(each * q)) : "",
-      note: clean("added in Ratio Vitae " + dayLabel(now) + " " + timeLabel(now)) };
-    if (applyOps([{ f: "grocery_items.csv", op: "append", rows: I.head.map(function (h) { return o[h] === undefined ? "" : o[h]; }).join(",") + "\n" }])) {
-      toast("Added · " + g(q) + " × " + name, true, false); gr.n = ""; gr.q = "1"; gr.p = ""; groceryRedraw();
-    }
-    return;
-  }
-  if ((b = e.target.closest("[data-glnew]"))) { gr.newl = b.getAttribute("data-glnew") === "1"; groceryRedraw(); return; }
-  if ((b = e.target.closest("[data-glstore]"))) { gr.ls = b.getAttribute("data-glstore"); groceryRedraw(); return; }
-  if (e.target.closest("[data-glsave]")) {
-    if (!rawFile("grocery_list.csv").ok) { toast("grocery_list.csv was not found in the Ratio Vitae folder", false, true); return; }
-    const name = clean(gr.ln), each = gr.lp.trim() ? cents(gr.lp) : 0;
-    if (!name) { toast("Say what it is", false, true); return; }
-    if (rawFile("grocery_list.csv").rows.some(function (r) { return r.item.toLowerCase() === name.toLowerCase(); })) { toast(name + " is on the list already", false, true); return; }
-    if (applyOps([{ f: "grocery_list.csv", op: "append", rows: glLine({ item: name, qty: "1", each: c2(each), added: iso(new Date()), store: clean(gr.ls) }) }])) {
-      toast("On the list · " + name, true, false); gr.newl = false; gr.ln = ""; gr.lp = ""; groceryRedraw();
-    }
-    return;
-  }
-  if ((b = e.target.closest("[data-gladd]"))) {
-    if (!rawFile("grocery_list.csv").ok) { toast("grocery_list.csv was not found in the Ratio Vitae folder", false, true); return; }
-    const p = b.getAttribute("data-gladd").split("|");
-    if (applyOps([{ f: "grocery_list.csv", op: "append", rows: glLine({ item: clean(p[0]), qty: "1", each: c2(+p[1] || 0), added: iso(new Date()), store: clean(p[2] || "") }) }])) groceryRedraw();
-    return;
-  }
-  if ((b = e.target.closest("[data-glq]"))) {
-    const v = b.getAttribute("data-glq"), k = v.lastIndexOf("|"), raw = v.slice(0, k), d = +v.slice(k + 1);
-    const r = rawFile("grocery_list.csv").rows.filter(function (x) { return x.raw === raw; })[0];
-    if (!r) return;
-    const q = (num(r.qty) || 1) + d, F = rawFile("grocery_list.csv");
-    const ops = q <= 0 ? [{ f: "grocery_list.csv", op: "delete", old: raw, after: lineBefore("grocery_list.csv", raw) }]
-      : [{ f: "grocery_list.csv", op: "replace", old: raw, rows: setFields(r, F.head, { qty: String(q) }) }];
-    if (applyOps(ops)) groceryRedraw();
-    return;
-  }
-  if (e.target.closest("[data-glclear]")) {
-    const F = rawFile("grocery_list.csv"), ops = F.rows.slice().reverse().map(function (r) { return { f: "grocery_list.csv", op: "delete", old: r.raw, after: lineBefore("grocery_list.csv", r.raw) }; });
-    if (ops.length && applyOps(ops)) { toast("List cleared", true, false); groceryRedraw(); }
-  }
+  const b = e.target.closest("[data-gtripdel]");
+  if (b) { const raw = b.getAttribute("data-gtripdel"); openMoney(function (m) { m.type = "trip"; m.trip = raw; }); }
 });
 
 function tripFind(x, t) {
@@ -7171,7 +7051,7 @@ function tripPlan() {
 }
 function renderTrip() {
   const t = gTrip(ms.trip);
-  if (!t) { closeSheet(); toast("That trip changed - open Groceries again", false, true); return; }
+  if (!t) { closeSheet(); toast("That trip changed - close and tap it again", false, true); return; }
   const it = gItems(t);
   let h = '<div class="grab"></div><div class="payhd"><b>' + esc(t.store) + ' trip</b><span>−' + moneyFmt(cents(t.total)) + '</span></div>' +
     '<p class="paynote">' + esc(gDay(t) + " · " + gChan(t.channel) + " · " + (it.length ? gN(it.length) : "no groceries in it")) + '</p>' +
@@ -8596,6 +8476,7 @@ function ilSince(R, acct, t, shares) {
 }
 
 function ilWrite(date, list, force) {
+  if (linkReading) return;
   const F = rawFile(IL);
   if (!F.ok) return false;
   const R = ilRows(), day = {}, ops = [];
@@ -8975,6 +8856,76 @@ function openImport() {
     '<button class="imrow" data-pickfile="rc">⇪ Pick a file <small>picture · screenshot · PDF · zip</small></button></div>');
 }
 
+let lk = null, linkClock = 0, linkLate = false, linkReading = false;
+function linkLoad() { linkReading = true; try { load(); } finally { linkReading = false; } }
+function linkInfo() {
+  if (N && N.linkInfo) { try { const o = JSON.parse(N.linkInfo()); return "paired" in o ? o : null; } catch (e) { return null; } }
+  return window.linkPreview || null;
+}
+function linkDo(what) { if (N && N.linkDo) { try { return N.linkDo(what); } catch (e) { return "it did not work: " + e; } } return "ok"; }
+function linkAgo(ms) {
+  if (!ms) return "not yet";
+  const d = new Date(ms), n = new Date(), t = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return iso(d) === iso(n) ? "today " + t : MONTHS_SHORT[d.getMonth()] + " " + d.getDate() + " " + t;
+}
+function linkStuck(L) { return Object.keys(L.stuck || {}); }
+function linkRow() {
+  const L = linkInfo();
+  if (!L) return "";
+  const st = L.paired ? linkStuck(L) : [], wait = L.paired && L.phase !== "on";
+  const small = !L.paired ? "so an entry on one is on the other right away" : st.length ? (wait ? "almost - " : "") + st.length + (st.length === 1 ? " file is" : " files are") + " not the same yet - tap to look"
+    : wait ? "getting ready …" : "the same on both " + linkAgo(L.same);
+  return '<button class="planbtn lnk' + (st.length ? " warn" : "") + '" data-link="1">⇄ ' + (L.paired ? "Linked with " + esc(L.name || "your other device") : "Link my phone and tablet") + '<small>' + small + '</small></button>';
+}
+function openLink() { openSheet(""); lk = { sure: "", seen: "" }; renderLink(); clearInterval(linkClock); linkClock = setInterval(function () { if (lk && sheetOpen()) renderLink(); else clearInterval(linkClock); }, 1000); }
+function renderLink() {
+  const L = linkInfo();
+  if (!L) return;
+  const other = L.tablet ? "phone" : "tablet";
+  let h = '<div class="grab"></div><h2 class="mh" style="color:#6FE0D2">My phone and tablet</h2>';
+  if (L.pairing) {
+    if (!L.code) h += '<p class="tabhint">Now open this on your ' + other + ' too: Ratio Vitae, bottom of Budget, <b>Link my phone and tablet</b>, then the same button. Both on the same Wi-Fi.</p><p class="tabhint">Looking for your ' + other + ' …</p>';
+    else h += '<p class="tabhint">Your ' + other + (L.pname ? ' (' + esc(L.pname) + ')' : '') + ' must show this same number:</p><div class="lnkcode">' + L.code.slice(0, 3) + " " + L.code.slice(3) + '</div>' +
+      (L.mine ? '<p class="tabhint">Yes on this one. Now tap it on your ' + other + ' too.</p>' : '<button class="planbtn lnk" data-lsame="1">✓ The same number on both</button>');
+    h += '<button class="planbtn gdel" data-lstop="1">' + (L.code ? "Not the same - stop" : "Stop") + '</button>';
+  } else if (!L.paired) {
+    h += '<p class="tabhint">An entry on one device goes straight to the other over your Wi-Fi, locked with a key only these two have. If both had changes while apart, they are put together - nothing is written over.</p><p class="tabhint">One phone and one tablet. If a sync app carries the Ratio Vitae folder already, use that or this - not both.</p>';
+    if (L.perr) h += '<p class="tabhint" style="color:#FFB86B">' + esc(L.perr) + '</p>';
+    h += '<button class="planbtn lnk" data-lpair="1">Link them<small>once - both devices beside you, on the same Wi-Fi</small></button>';
+  } else {
+    const st = linkStuck(L), on = L.phase === "on";
+    const row = function (a, b) { return '<div class="lnkrow"><span>' + a + '</span><b>' + b + '</b></div>'; };
+    h += row("Linked with", esc(L.name || other)) + row("The same on both", on ? linkAgo(L.same) : st.length ? "not yet" : "getting ready …") + row("Last answer", linkAgo(L.seen));
+    if (L.err) h += '<p class="tabhint" style="color:#FFB86B;margin-top:10px">' + esc(L.err) + '</p>';
+    if (st.length) {
+      h += '<h3 class="lnkh">Not the same</h3><ul class="lnktold">' + st.map(function (f) { return '<li>' + esc(f) + '<small>' + esc(L.stuck[f]) + '</small></li>'; }).join("") + '</ul>' +
+        '<p class="tabhint" style="margin-top:10px">' + (on ? "Left alone on both until you say." : "Both devices had their own entries in " + (st.length === 1 ? "it" : "them") + " before you linked them.") + ' Pick the copy that is right and the other device takes it.</p>' +
+        '<button class="planbtn lnk" data-lpick="here">' + (lk.sure === "here" ? "Sure? Tap again" : "This " + (L.tablet ? "tablet's" : "phone's") + " copy is right") + '</button>' +
+        '<button class="planbtn lnk" data-lpick="there">' + (lk.sure === "there" ? "Sure? Tap again" : "The " + other + "'s copy is right") + '</button>';
+    }
+    if (L.told && L.told.length) h += '<h3 class="lnkh">Both had changes</h3><ul class="lnktold">' + L.told.slice(0, 8).map(function (x) { return '<li>' + esc(x.s) + '<small>' + linkAgo(x.t) + '</small></li>'; }).join("") + '</ul>';
+    h += '<button class="planbtn lnk" data-llook="1">Look now</button><button class="planbtn gdel" data-loff="1">' + (lk.sure === "off" ? "Sure? Each one keeps its own copy from then on - tap again" : "Turn the link off") + '</button>';
+  }
+  if (h !== lk.seen) { lk.seen = h; $("sheet").innerHTML = h; }
+}
+document.addEventListener("click", function (e) {
+  const q = function (sel) { return e.target.closest(sel); };
+  let b, r = "ok";
+  if (q("[data-link]")) { openLink(); return; }
+  if (!lk || !q("#sheet")) return;
+  if (q("[data-lpair]")) r = linkDo("pair");
+  else if (q("[data-lsame]")) r = linkDo("same");
+  else if (q("[data-lstop]")) r = linkDo("close");
+  else if (q("[data-llook]")) { r = linkDo("look"); if (r === "ok") toast("Looking …", false, false); }
+  else if ((b = q("[data-lpick]"))) { const w = b.getAttribute("data-lpick"); if (lk.sure !== w) { lk.sure = w; renderLink(); return; } lk.sure = ""; r = linkDo(w); if (r === "ok") toast("The same on both now", false, false); }
+  else if (q("[data-loff]")) { if (lk.sure !== "off") { lk.sure = "off"; renderLink(); return; } lk.sure = ""; r = linkDo("off"); }
+  else return;
+  if (r !== "ok") toast(r, false, true);
+  renderLink();
+});
+
+window.onLinkData = function () { if (sheetOpen()) { if (lk) { renderLink(); linkLate = true; } else linkLate = true; } else linkLoad(); };
+
 window.onResumeApp = load;
 
 window.appBack = function () {
@@ -9061,6 +9012,7 @@ if (location.hash === "#widget") widgetOnly(); else load();
 })();
 document.getElementById("refresh").addEventListener("click", function () {
   const b = this; b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin");
+  linkDo("look");
   try { load(); toast("Up to date - everything read again", false, false); } catch (e) {   }
 });
 </script>

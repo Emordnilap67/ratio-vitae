@@ -94,7 +94,17 @@ public class MainActivity extends Activity {
 
             "paid_off.csv"};
 
+    static final Object FILES = new Object();
+    private static java.lang.ref.WeakReference<MainActivity> here = new java.lang.ref.WeakReference<MainActivity>(null);
     static final String[] READ_EXTRA = {"fx.txt"};
+
+    static final String[] ONLY_READ = {"falls_log.csv", "dividends.csv", "fx.txt"};
+
+    static String[] linked() {
+        String[] a = Arrays.copyOf(WRITABLE, WRITABLE.length + ONLY_READ.length);
+        System.arraycopy(ONLY_READ, 0, a, WRITABLE.length, ONLY_READ.length);
+        return a;
+    }
 
     private WebView web;
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -263,6 +273,13 @@ public class MainActivity extends Activity {
 
             js("window.onResumeApp&&onResumeApp()");
         }
+        here = new java.lang.ref.WeakReference<MainActivity>(this);
+        Link.wake(this);
+    }
+
+    static void linkData() {
+        MainActivity m = here.get();
+        if (m != null) m.js("window.onLinkData&&onLinkData()");
     }
 
     @Override
@@ -426,6 +443,7 @@ public class MainActivity extends Activity {
 
     static void touched(File f) {
         try { f.setLastModified(System.currentTimeMillis()); } catch (Exception ignored) { }
+        Link.changed();
     }
 
     static String readText(File f) throws java.io.IOException {
@@ -480,7 +498,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public synchronized String append(String name, String rows) {
+        public String append(String name, String rows) {
+            synchronized (FILES) { return append1(name, rows); }
+        }
+
+        private String append1(String name, String rows) {
             if (!writable(name)) return "the app cannot write to " + name;
             if (!MainActivity.this.hasAccess()) return "no file access - allow it in Settings";
             File f = new File(folder(), name);
@@ -507,7 +529,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public synchronized String apply(String json) {
+        public String apply(String json) {
+            synchronized (FILES) { return apply1(json); }
+        }
+
+        private String apply1(String json) {
             if (!MainActivity.this.hasAccess()) return "no file access - allow it in Settings";
             try {
                 JSONArray ops = new JSONArray(json);
@@ -586,7 +612,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public synchronized String takeBack(String name, String rows) {
+        public String takeBack(String name, String rows) {
+            synchronized (FILES) { return takeBack1(name, rows); }
+        }
+
+        private String takeBack1(String name, String rows) {
             if (!writable(name)) return "the app cannot write to " + name;
             File f = new File(folder(), name);
             try {
@@ -784,6 +814,31 @@ public class MainActivity extends Activity {
                     } catch (Exception ignored) { }
                 }
             }).start();
+        }
+
+        @JavascriptInterface
+        public String linkInfo() {
+            try { return Link.core(MainActivity.this).info().toString(); } catch (Exception e) { return "{}"; }
+        }
+
+        @JavascriptInterface
+        public String linkDo(String what) {
+            final LinkCore l = Link.core(MainActivity.this);
+            try {
+                if (what.equals("pair")) l.pairOpen();
+                else if (what.equals("same")) l.pairSame();
+                else if (what.equals("close")) l.pairClose();
+                else if (what.equals("look")) Link.wake(MainActivity.this);
+                else if (what.equals("here")) return l.choose(true);
+                else if (what.equals("there")) return l.choose(false);
+                else if (what.equals("off")) {
+                    l.off(true);
+                    stopService(new Intent(MainActivity.this, Link.class));
+                }
+                return "ok";
+            } catch (Exception e) {
+                return "it did not work: " + e.getMessage();
+            }
         }
 
         @JavascriptInterface

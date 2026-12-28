@@ -320,6 +320,10 @@ public class Wid {
     }
 
     static boolean swapLine(String from, String to) throws Exception {
+        synchronized (MainActivity.FILES) { return swapLine1(from, to); }
+    }
+
+    private static boolean swapLine1(String from, String to) throws Exception {
         File f = new File(MainActivity.folder(), "groceries_trips.csv");
         String[] L = readText(f).split("\n", -1);
         int at = lineAt(L, from);
@@ -418,9 +422,12 @@ public class Wid {
         try {
             File f = new File(MainActivity.folder(), "pills_taken.csv");
             if (!f.isFile()) return "pills_taken.csv was not found";
-            String text = readText(f);
-            String add = (text.isEmpty() || text.endsWith("\n")) ? rows.toString() : "\n" + rows;
-            write(f, add, true);
+            String add;
+            synchronized (MainActivity.FILES) {
+                String text = readText(f);
+                add = (text.isEmpty() || text.endsWith("\n")) ? rows.toString() : "\n" + rows;
+                write(f, add, true);
+            }
             prefs(c).edit().putString("took_" + day + "_" + slot, clock())
                     .putString("undo_slot", slot).putString("undo_rows", add).putString("undo_day", day)
                     .putLong("undo_until", System.currentTimeMillis() + UNDO_MS).apply();
@@ -438,8 +445,10 @@ public class Wid {
         if (rows.isEmpty() || System.currentTimeMillis() > sp.getLong("undo_until", 0) + 5000) return;
         try {
             File f = new File(MainActivity.folder(), "pills_taken.csv");
-            String text = readText(f);
-            if (text.endsWith(rows)) write(f, text.substring(0, text.length() - rows.length()), false);
+            synchronized (MainActivity.FILES) {
+                String text = readText(f);
+                if (text.endsWith(rows)) write(f, text.substring(0, text.length() - rows.length()), false);
+            }
         } catch (Exception ignored) {
 
         }

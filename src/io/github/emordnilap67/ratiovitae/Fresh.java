@@ -40,7 +40,7 @@ public class Fresh extends BroadcastReceiver {
 
     static final String[] FILES = {"budget_log.csv", "cards.csv", "categories.csv", "groceries_trips.csv", "food_log.csv",
             "pills_log.csv", "pills_taken.csv", "pills_fills.csv", "bp_log.csv", "temp_log.csv", "weight_log.csv",
-            "rdsp_holdings.csv", "rdsp_cash.csv", "fx.txt", "dividends.csv", "invest_log.csv", "investments.csv",
+            "holdings.csv", "holdings_cash.csv", "fx.txt", "dividends.csv", "invest_log.csv", "investments.csv",
             "crypto_holdings.csv", "schedule.csv"};
 
     private static WebView web;
@@ -50,6 +50,7 @@ public class Fresh extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
         schedule(c);
+        try { Link.wake(c); } catch (Throwable ignored) { }
         check(c, goAsync());
     }
 
