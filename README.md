@@ -55,7 +55,8 @@ that melts from red to purple, every card
 and loan with its rate, minimum and due date, each loan payment split into
 principal and interest, payoff dates at your current payments, which debt to
 pay first, and buy now / pay later plans - each plan its own row, with its
-payments written into your months by themselves. **Payment plan** works out an
+payments written into your months by themselves. **Rename** any loan or plan
+to what it was for; its payments and its history stay with it. **Payment plan** works out an
 even payment for all your cards, one step at a time. **Paid off** keeps a list
 of every debt you finished. The **Debt PDF** has it all: cards, loans, plans,
 what went on each card and a month-by-month count.

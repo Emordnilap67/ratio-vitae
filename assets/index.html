@@ -717,6 +717,7 @@ b.in{color:#FF9A9A;font-weight:600}
 .planbtn{display:block;width:100%;margin:10px 0 0;padding:12px 14px;border-radius:14px;border:1px dashed color-mix(in srgb,#D9D2A0 55%,transparent);color:#D9D2A0;font-weight:600;font-size:14px;text-align:center}
 .planbtn small{display:block;font-weight:400;font-size:11.5px;color:var(--dim);margin-top:2px}
 
+.planbtn.rnm{border-color:color-mix(in srgb,#FFD75F 55%,transparent);color:#FFD75F;margin:10px 0 12px}
 .planbtn.dbt{border-color:color-mix(in srgb,#FF8F9C 55%,transparent);color:#FF8F9C;margin:8px 0 4px}
 
 .planbtn.lnk{border-color:color-mix(in srgb,#6FE0D2 55%,transparent);color:#6FE0D2;margin:12px 0 4px}
@@ -3087,12 +3088,21 @@ function cardFor(C, label) {
 
 function loanFor(C, label) {
   const l = String(label).toLowerCase();
-  return C.rows.filter(function (r) { const n = String(r.name || "").trim().toLowerCase(); return String(r.kind || "").trim() === "loan" && n && l.indexOf(n) === 0 && parseInt(r.left, 10) > 0; })[0] || null;
+  const L = C.rows.filter(function (r) { return String(r.kind || "").trim() === "loan" && parseInt(r.left, 10) > 0; });
+  return L.filter(function (r) { const n = String(r.name || "").trim().toLowerCase(); return n && l.indexOf(n) === 0; })[0] ||
+    L.filter(function (r) { return wasNamed(r).some(function (n) { return l.indexOf(n.toLowerCase()) === 0; }); })[0] || null;
+}
+function wasNamed(r) {
+  const out = [], re = /\brenamed from (.+?) \(Ratio Vitae\)/g, s = String((r && r.note) || "");
+  let m;
+  while ((m = re.exec(s))) out.unshift(m[1].trim());
+  return out;
 }
 function bnplFor(C, label) {
   const l = String(label).toLowerCase();
   let best = null;
   C.rows.forEach(function (r) { const n = String(r.name || "").trim().toLowerCase(); if (String(r.kind || "").trim() === "bnpl" && n && l.indexOf(n) === 0 && (!best || n.length > String(best.name).trim().length)) best = r; });
+  if (!best) best = C.rows.filter(function (r) { return String(r.kind || "").trim() === "bnpl" && wasNamed(r).some(function (n) { return l.indexOf(n.toLowerCase()) === 0; }); })[0] || null;
   return best;
 }
 
@@ -7177,11 +7187,12 @@ function debtLive(month, rows) {
   for (const r of parseCSV(readFile(DL))) if (r.month < month && (!prev[r.kind + "|" + r.name] || r.month >= prev[r.kind + "|" + r.name].month)) prev[r.kind + "|" + r.name] = r;
   const out = [];
   for (const r of parseCSV(readFile("cards.csv"))) {
-    const kind = String(r.kind || "card").trim(), name = String(r.name || "").trim(), pv = prev[kind + "|" + name];
+    const kind = String(r.kind || "card").trim(), name = String(r.name || "").trim(), old = wasNamed(r);
+    const pv = [name].concat(old).map(function (n) { return prev[kind + "|" + n]; }).filter(Boolean)[0];
     if (!name || !pv || (kind !== "card" && kind !== "loan")) continue;
-    const k = debtKey(name), before = cents(pv.after), bal = cents(r.balance);
+    const k = debtKey(old.length ? old[old.length - 1] : name), before = cents(pv.after), bal = cents(r.balance);
     const lines = (kind === "card" ? (P.groups.cards || []) : [].concat(P.groups.fixed || [], P.groups.variable || [])).filter(function (it) {
-      return (paidOf(it.note) || it.done) && it.label.toLowerCase().indexOf(k) >= 0 && (kind === "card" ? /payment/i.test(it.label) : /loan/i.test(it.label)); });
+      return (paidOf(it.note) || it.done) && (it.label.toLowerCase().indexOf(k) >= 0 || (old.length && it.label.toLowerCase().indexOf(name.toLowerCase()) === 0)) && (kind === "card" ? /payment/i.test(it.label) : /loan/i.test(it.label)); });
     const pay = lines.reduce(function (s, it) { const m = kind === "loan" ? /\bloan\s+([\d.]+)/i.exec(it.note) : null; return s + (m ? cents(m[1]) : it.c); }, 0);
     const row = { month: month, kind: kind, name: name, rate: r.rate || "", before: before, payment: pay, interest: 0, charges: 0, after: bal, note: "", est: false };
     if (kind === "card") {
@@ -7620,7 +7631,7 @@ function nextRows(rows, m, pays) {
   const out = [[nm, "period", "", dayLabel(start) + " - " + dayLabel(end) + "  (next payday " + dayLabel(last) + " opens " + monthName(nextMonth(nm)).name + ")", "0", ""]];
   mine.forEach(function (r) {
     const keep = (r.kind === "income" && /^(benefit|pay)$/.test(r.group)) || r.kind === "credit" || r.kind === "overdraft" ||
-      (r.kind === "expense" && /^(fixed|monthly|investing)$/.test(r.group) && !/^affirm/i.test(r.label) && !/CANCELLED/.test(r.note) && !PLAN_KEY.test(r.note) && !bnplFor(CR, r.label));    if (keep && !skip[r.label.toLowerCase()]) { const due = r.kind === "expense" ? dueIn(r.note, start, end) : null, pay = null; out.push([due && due.later ? nextMonth(nm) : nm, r.kind, r.group, r.label, r.amount, due ? "due " + dayLabel(due.d) : pay ? "due " + dayLabel(pay) + " - expected - Ratio Vitae" : r.kind === "income" ? "expected - Ratio Vitae" : r.kind === "expense" ? "" : r.note]); if (r.kind === "expense") payCarry(r, out[out.length - 1]); }  });
+      (r.kind === "expense" && /^(fixed|monthly|investing)$/.test(r.group) && !/^affirm/i.test(r.label) && !/CANCELLED/.test(r.note) && !PLAN_KEY.test(r.note) && !bnplFor(CR, r.label));    if (keep && !skip[r.label.toLowerCase()]) { const due = r.kind === "expense" ? dueIn(r.note, start, end) : null, pay = null; out.push([due && due.later ? nextMonth(nm) : nm, r.kind, r.group, r.kind === "expense" ? lineNow(CR, r.label) : r.label, r.amount, due ? "due " + dayLabel(due.d) : pay ? "due " + dayLabel(pay) + " - expected - Ratio Vitae" : r.kind === "income" ? "expected - Ratio Vitae" : r.kind === "expense" ? "" : r.note]); if (r.kind === "expense") payCarry(r, out[out.length - 1]); }  });
 
   const cardSeen = {};
   mine.forEach(function (r) {
@@ -7742,7 +7753,8 @@ async function fileIn(name, bytes) {
     try { text = await ocrImage(await rcShrink(bytes)); } catch (e) { rcWant = false; importSay(name, "The picture could not be read (" + ((e && e.message) || e) + ")."); return; }
     const sh = readShot(text, name, iso(new Date()));
     const want = rcWant; rcWant = false;
-    if (sh.loan && cardsRow(sh.loan).r && !want) { openUpdate(sh.loan, null, name, sh); return; }
+    const sl = sh.loan ? nameNow(rawFile("cards.csv"), sh.loan) : "";
+    if (sl && cardsRow(sl).r && !want) { openUpdate(sl, null, name, sh); return; }
 
     lastShot = { text: text, name: name };
     const rc = readReceipt(text, name, iso(new Date()));
@@ -7863,6 +7875,7 @@ function openUpdate(name, st, file, shot) {
 function renderUpdate() {
   const f = up.f, st = up.st, card = up.kind === "card", loan = up.kind === "loan";
   let h = '<div class="grab"></div><h2 class="crh2">' + esc(up.name) + '</h2><div class="imf">owes ' + money(up.was) + ' now</div>';
+  if (!card && !/\(not split yet\)$/i.test(up.name)) h += '<button class="planbtn rnm" data-rename="1">✎ Rename it<small>' + (loan ? "call it what you want" : "say what it was for") + '</small></button>';
   h += '<p class="tabhint">' + (st ? "Read from its statement" + (up.file ? " (" + esc(up.file) + ")" : "") + ". Check it, then Save." :
     up.shot ? "Read from your screenshot. Check the balance, then Save - the interest is worked out for you." :
     loan ? "Type what the loan's app or site shows now. How much of the payment went to the loan and how much was interest is worked out for you." :
@@ -8127,6 +8140,95 @@ function saveDebt() {
   renderCredit(); render();
 }
 
+let rn = null;
+function nameNow(C, name) {
+  const w = String(name).trim().toLowerCase();
+  if (C.rows.some(function (r) { return String(r.name || "").trim().toLowerCase() === w; })) return name;
+  const r = C.rows.filter(function (r) { return wasNamed(r).some(function (n) { return n.toLowerCase() === w; }); })[0];
+  return r ? String(r.name).trim() : "";
+}
+function reLabel(label, from, to) {
+  const rest = String(label).slice(from.length);
+  return to + (/\bloan$/i.test(to) ? rest.replace(/^\s+loan\b/i, "") : rest);
+}
+function lineNow(C, label) {
+  const l = String(label).toLowerCase(), L = C.rows.filter(function (r) { return String(r.kind || "").trim() === "loan"; });
+  if (L.some(function (r) { const n = String(r.name || "").trim().toLowerCase(); return n && l.indexOf(n) === 0; })) return label;
+  for (const r of L) for (const n of wasNamed(r)) if (l.indexOf(n.toLowerCase()) === 0) return reLabel(label, n, String(r.name).trim());
+  return label;
+}
+function openRename() {
+  if (!up) return;
+  const C = cardsRow(up.name);
+  if (!C.r || C.r.raw !== up.raw) { toast("cards.csv changed since - open it again", false, true); return; }
+  const plan = up.kind === "bnpl", known = LENDERS.filter(function (l) { return up.name.toLowerCase().indexOf(l.toLowerCase()) === 0; })[0], lender = plan && known ? up.name.slice(0, known.length) : "";
+  rn = { name: up.name, raw: up.raw, plan: plan, lender: lender, val: up.name.slice(lender.length).trim() };
+  rn.was = rn.val;
+  ms = null; up = null; dbt = null;
+  renderRename();
+}
+function renameTo() {
+  let v = noteSafe(String(rn.val).replace(/·/g, " ").replace(/\s+-\s+/g, " "));
+  if (v === rn.was) return rn.name;
+  if (!rn.lender) return v;
+  if (v.toLowerCase().indexOf(rn.lender.toLowerCase() + " ") === 0 || v.toLowerCase() === rn.lender.toLowerCase()) v = v.slice(rn.lender.length).trim();
+  return (rn.lender + " " + v).trim();
+}
+function renamePlan() {
+  const out = { ok: false, html: "" }, bad = function (m) { out.html = esc(m); return out; };
+  const C = cardsRow(rn.name), to = renameTo(), from = rn.name, w = to.toLowerCase();
+  if (!C.r || C.r.raw !== rn.raw) return bad("cards.csv changed since - open it again");
+  if (!to) return bad("Type its new name");
+  if (to === from || (rn.lender && w === rn.lender.toLowerCase())) return bad(rn.lender ? "Type what it was for, like Winter jacket" : "Type its new name");
+  if (/\(not split yet\)$/i.test(to) || /\(Ratio Vitae\)/i.test(to)) return bad("Pick another name");
+  if (C.R.rows.some(function (r) { return r.raw !== rn.raw && String(r.name || "").trim().toLowerCase() === w; })) return bad("There is already one called " + to);
+  const mine = [from].concat(wasNamed(C.r)).map(function (n) { return n.toLowerCase(); });
+  const mix = parseCSV(readFile("budget_log.csv")).filter(function (x) {
+    const l = String(x.label || "").toLowerCase();
+    return x.kind === "expense" && l.indexOf(w) === 0 && !mine.some(function (n) { return l.indexOf(n) === 0; });
+  }).pop();
+  if (mix) return bad("Your budget has a line called " + mix.label + " - add a word, or paying that would count as paying this");
+  const note = String(C.r.note || "").trim();
+  const ops = [{ f: "cards.csv", op: "replace", old: rn.raw, rows: setFields(C.r, C.R.head, { name: to, note: (note ? note + " - " : "") + todayShort() + " renamed from " + from + " (Ratio Vitae)" }) }];
+  const B = rawFile("budget_log.csv"), cur = currentMonth(parseCSV(readFile("budget_log.csv"))), lf = from.toLowerCase();
+  const lines = rn.plan ? planLinesOpen(B, from, null)
+    : B.rows.filter(function (x) { return x.kind === "expense" && x.month >= cur && String(x.label).toLowerCase().indexOf(lf) === 0 && !lineDone({ kind: x.kind, label: x.label, note: x.note }); });
+  lines.forEach(function (x) {
+    ops.push({ f: "budget_log.csv", op: "replace", old: x.raw, rows: setFields(x, B.head, { label: reLabel(x.label, from, to), note: String(x.note || "").replace("from " + from + " on the Credit page", "from " + to + " on the Credit page") }) });
+  });
+  if (!rn.plan) {
+    const cats = loadCats(parseCSV(readFile("categories.csv"))), was = findSub(cats, "expense", from + " loan"), now = findSub(cats, "expense", to + " loan");
+    if (was && (!now || now.cat !== was.cat || now.sub !== was.sub)) ops.push({ f: "categories.csv", op: "append", rows: ["expense", was.cat, was.sub, "", "", "^" + reEsc(to)].join(",") + "\n" });
+  }
+  const L = [["Credit page", esc(from) + " → <b>" + esc(to) + "</b>"]];
+  L.push(["Your budget", lines.length ? lines.map(function (x) { return esc(monthName(x.month).name) + " · <b>" + esc(reLabel(x.label, from, to)) + "</b> " + money(cents(x.amount)); }).join("<br>") : "no line of it is waiting to be paid"]);
+  out.ok = true; out.to = to; out.ops = ops; out.n = lines.length;
+  out.html = '<div class="pt">Save writes</div>' + L.map(function (x) { return '<div class="pl2"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>'; }).join("") +
+    '<div class="pn">what you paid already keeps its old name</div>';
+  return out;
+}
+function renderRename() {
+  openSheet('<div class="grab"></div><h2 class="crh2">Rename ' + esc(rn.name) + '</h2>' +
+    '<p class="tabhint">' + (rn.lender ? esc(rn.lender) + " stays in front, so its payments still find it. Type what it was for." : "Call it anything. Its payments and its history stay with it.") + '</p>' +
+    '<label class="fld"><span>' + (rn.lender ? "What it was for" : "Its new name") + '</span><input id="r_name" type="text" maxlength="40" autocomplete="off" placeholder="' + (rn.lender ? "Winter jacket" : "New name") + '" value="' + esc(rn.val) + '"></label>' +
+    '<div class="plan" id="rplan"></div><button class="go cy" data-rnsave="1" id="rnsave">Rename it</button>');
+  syncRename();
+}
+function syncRename() { const p = renamePlan(); $("rplan").innerHTML = p.html; $("rplan").className = "plan" + (p.ok ? "" : " dim"); $("rnsave").disabled = !p.ok; }
+function saveRename() {
+  rn.val = $("r_name").value;
+  const p = renamePlan(), from = rn.name;
+  if (!p.ok) { toast(p.html.replace(/<[^>]+>/g, ""), false, true); return; }
+  if (!applyOps(p.ops)) return;
+  rn = null; closeSheet();
+  toast(from + " is " + p.to + " now", true, false);
+  renderCredit(); render();
+}
+document.addEventListener("click", function (e) {
+  if (up && e.target.closest("[data-rename]")) { openRename(); return; }
+  if (rn && $("r_name") && e.target.closest("[data-rnsave]")) saveRename();
+});
+document.addEventListener("input", function (e) { if (rn && e.target.id === "r_name") { rn.val = e.target.value; syncRename(); } });
 function takeOffDebt(name, raw) {
   const C = cardsRow(name);
   if (!C.r || C.r.raw !== raw) { toast("cards.csv changed since - open it again", false, true); return; }

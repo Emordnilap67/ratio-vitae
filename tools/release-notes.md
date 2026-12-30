@@ -1,3 +1,13 @@
+**New in 3.2:**
+
+Alright, so this one's a small one, but I needed it.
+
+- **You can rename your loans** - I added a plan from Klarna, and it came out as "Klarna Klarna", and that doesn't tell me what it was for. So now you go to Credit, tap Update on the loan, and tap Rename it. For a buy now, pay later plan, who it's with stays in front, and you type what you bought
+- **Everything goes with it** - the payments you still have to make get the new name right away. The ones you already paid keep the old name, and it still knows they're the same loan
+- **It won't let you mix them up** - if you've got a bill with the same name, it tells you to add a word, so paying the bill doesn't count as paying the loan
+
+If you change your mind, there's Undo, or you just rename it again.
+
 **New in 3.1:**
 
 Alright, so this one's got your phone and your tablet talking to each other, and all.
