@@ -1,3 +1,18 @@
+**New in 3.3:**
+
+Alright, so this one's a bigger one. "Left now" didn't make sense to me anymore, so I got rid of it.
+
+- **The top of Budget adds up now.** It's what your account has right now, big, and then what's still to come, what's still to pay, and what you have after the bills. By day ends on that same number, and so does the widget. If you pay for something with cash or a gift card, it doesn't throw it off anymore
+- **Spending, under each card.** Tap it and you see everything you put on that card this pay period, by place or by day. You can go back through the months too. Each card gets its own colour
+- **Paying a card is a tap.** The minimum is a button, and then there's a little more each time, +$5, +$10 and so on. Or you just type your own
+- **Bought or Sold.** If you own shares, open one and tell it how many you bought or sold. Your cash and your dividends change with it, and there's Undo
+- **Roundups got tidied up.** Changing the amount and taking it off have their own buttons now, the yellow ones
+- **The subscriptions row is gone.** There's already a Subscriptions category, so it was the same thing twice. They're all still in there
+- **The dates are brighter** in By day, because they were too dim
+- **Fixed** the PDFs, so a small title never prints over a table, and a list of loans doesn't get cut in half
+
+So yeah, your files stay the way they are. Just put it over the old one.
+
 **New in 3.2:**
 
 Alright, so this one's a small one, but I needed it.
@@ -7,15 +22,3 @@ Alright, so this one's a small one, but I needed it.
 - **It won't let you mix them up** - if you've got a bill with the same name, it tells you to add a word, so paying the bill doesn't count as paying the loan
 
 If you change your mind, there's Undo, or you just rename it again.
-
-**New in 3.1:**
-
-Alright, so this one's got your phone and your tablet talking to each other, and all.
-
-- **Link your phone and your tablet** - it's at the bottom of the Budget page. Tap it on both, check that the six numbers match, and that's it. Put something in on one and it shows up on the other. It's your own Wi-Fi, their own key, no account, no cloud, none of that
-- **The ring makes sense now** - it's the money coming in, with a colour for each place it comes from, and the arc on the outside is what you have left
-- **Credit score colours** - it's one smooth blend now instead of hard bars, red all the way to purple. There's a new band at the top too, Exceptional, for 800 and up
-- **Log pills answers you** - if you already logged that set, it tells you, and when. So you don't log it twice
-- **Investments first** - what your accounts are worth is at the top of Invest now, and your net worth's further down
-- **The groceries page is gone** - I never used it. You can still put a grocery trip in and take one off, and your files stay where they are, and whatnot
-- **Fixed** - the widgets notice it when you change holdings.csv

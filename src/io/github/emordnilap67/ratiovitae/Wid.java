@@ -153,20 +153,17 @@ public class Wid {
             v.setTextViewText(id(c, "w_left"), "—");
             v.setTextViewText(id(c, "w_tier"), "open Ratio Vitae once");
         } else {
-            v.setTextViewText(id(c, "w_lk"), ("LEFT NOW · " + m.optString("month", "")).toUpperCase(Locale.US));
-            v.setTextViewText(id(c, "w_left"), m.optString("left", "—"));
-            v.setTextColor(id(c, "w_left"), colour(m.optString("leftHex"), Color.WHITE));
-            v.setTextViewText(id(c, "w_tier"), m.optString("inOut", ""));
-            v.setTextViewText(id(c, "w_kk"), m.optString("main", "Main account"));
-            v.setTextViewText(id(c, "w_macct"), m.optString("macct", "—"));
-            v.setTextColor(id(c, "w_macct"), colour(m.optString("macctHex"), Color.WHITE));
-            v.setTextViewText(id(c, "w_after"), m.optString("after", "—"));
-            v.setTextColor(id(c, "w_after"), colour(m.optString("afterHex"), Color.WHITE));
+            v.setTextViewText(id(c, "w_lk"), (m.optString("main", "Main account") + " now · " + m.optString("month", "")).toUpperCase(Locale.US));
+            v.setTextViewText(id(c, "w_left"), m.optString("macct", "—"));
+            v.setTextColor(id(c, "w_left"), colour(m.optString("macctHex"), Color.WHITE));
+            v.setTextViewText(id(c, "w_tier"), m.optString("cov", ""));
+            v.setTextViewText(id(c, "w_macct"), m.optString("come", "—"));
+            v.setTextViewText(id(c, "w_after"), m.optString("pay", "—"));
             String np = m.optString("nextPay", "");
             v.setTextViewText(id(c, "w_next"), "Next: " + m.optString("next", "") + (np.isEmpty() ? "" : "  ›"));
             v.setOnClickPendingIntent(id(c, "w_next"), open(c, 305, 0, np.isEmpty() ? "bills" : "pay:" + np));
             String low = m.optString("low", "");
-            v.setTextViewText(id(c, "w_low"), low.isEmpty() ? "" : "Lowest: " + low);
+            v.setTextViewText(id(c, "w_low"), low.isEmpty() ? "" : "After the bills: " + low);
             v.setTextColor(id(c, "w_low"), colour(m.optString("lowHex"), 0xFFD8D4F0));
         }
         v.setOnClickPendingIntent(id(c, "w_open"), open(c, 300, 0, ""));
@@ -517,15 +514,12 @@ public class Wid {
             L.setTextViewText(id(c, "w_left"), "—");
             L.setTextViewText(id(c, "w_tier"), "open Ratio Vitae once");
         } else {
-            L.setTextViewText(id(c, "w_lk"), ("LEFT NOW · " + m.optString("month", "")).toUpperCase(Locale.US));
-            L.setTextViewText(id(c, "w_left"), m.optString("left", "—"));
-            L.setTextColor(id(c, "w_left"), colour(m.optString("leftHex"), Color.WHITE));
-            L.setTextViewText(id(c, "w_tier"), m.optString("inOut", ""));
-            L.setTextViewText(id(c, "w_kk"), m.optString("main", "Main account"));
-            L.setTextViewText(id(c, "w_macct"), m.optString("macct", "—"));
-            L.setTextColor(id(c, "w_macct"), colour(m.optString("macctHex"), Color.WHITE));
-            L.setTextViewText(id(c, "w_after"), m.optString("after", "—"));
-            L.setTextColor(id(c, "w_after"), colour(m.optString("afterHex"), Color.WHITE));
+            L.setTextViewText(id(c, "w_lk"), (m.optString("main", "Main account") + " now · " + m.optString("month", "")).toUpperCase(Locale.US));
+            L.setTextViewText(id(c, "w_left"), m.optString("macct", "—"));
+            L.setTextColor(id(c, "w_left"), colour(m.optString("macctHex"), Color.WHITE));
+            L.setTextViewText(id(c, "w_tier"), m.optString("cov", ""));
+            L.setTextViewText(id(c, "w_macct"), m.optString("come", "—"));
+            L.setTextViewText(id(c, "w_after"), m.optString("pay", "—"));
         }
         L.setOnClickFillInIntent(id(c, "wi_root"), goTo(0, "budget"));
         b.addItem(1, L);
@@ -542,7 +536,7 @@ public class Wid {
             b.addItem(3, line(c, "📅", 0xFFAFAFFF, "NEXT BILL", m.optString("next", "no bills left to pay"), 0xFFFFFFFF, np.isEmpty() ? "" : "tap to pay it",
                     goTo(0, np.isEmpty() ? "bills" : "pay:" + np), null, null));
             String low = m.optString("low", "");
-            if (!low.isEmpty()) b.addItem(4, line(c, "↘", colour(m.optString("lowHex"), 0xFFD8D4F0), "LOWEST POINT", low,
+            if (!low.isEmpty()) b.addItem(4, line(c, "↘", colour(m.optString("lowHex"), 0xFFD8D4F0), "AFTER THE BILLS", low,
                     colour(m.optString("lowHex"), 0xFFD8D4F0), "end of the pay period, the day before payday", goTo(0, "bills"), null, null));
         }
 

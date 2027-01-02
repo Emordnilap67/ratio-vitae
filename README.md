@@ -23,12 +23,14 @@ becomes yours.
 Five pages - swipe between them.
 
 **Budget**
-- *Left now* - what came in minus what has gone out, at a glance, plus your
-  main account, cash and other accounts. The **ring** round it is the money
-  coming in, a colour for each place it comes from; the arc outside is what is
-  left of it.
-- *Coming up* - every bill still to pay on its day, what your account will
-  have after each one, and your **lowest point** before the next payday.
+- **What you have now** - your main account, big, and three figures under it
+  that add up: now + *still to come* - *still to pay* = **after the bills**.
+  Cash and your other accounts sit below. The **ring** is the money coming in,
+  a colour for each place it comes from; the arc outside is what is left in
+  your main account.
+- **By day** - every bill still to pay on its day and what your account will
+  have after each one. It ends on the same *after the bills* figure as the top,
+  and your **lowest point** before the next payday is there too.
 - The **+** button: I spent, Money in, Move money between accounts, a card
   purchase, a card payment, cash, money you borrowed, your overdraft cover or
   credit line. Several items with their own tax, groceries and takeout,
@@ -42,8 +44,7 @@ Five pages - swipe between them.
   and **+ Add** makes a **goal** (with a target), a **savings pot**,
   **Roundups** (every purchase rounds up to the next $1, $2, $5 or $10 - on and
   off when you like, added in one tap) or a new **category**.
-- Cash back and interest totals, subscriptions with their yearly total, and a
-  **PDF of the month**.
+- Cash back and interest totals, and a **PDF of the month**.
 - **Gem tiers**: every amount has a gem and a colour, from Cashmere Sapphire
   down to Black Onyx, with a table at the bottom that shows where you are.
 
@@ -57,14 +58,20 @@ principal and interest, payoff dates at your current payments, which debt to
 pay first, and buy now / pay later plans - each plan its own row, with its
 payments written into your months by themselves. **Rename** any loan or plan
 to what it was for; its payments and its history stay with it. **Payment plan** works out an
-even payment for all your cards, one step at a time. **Paid off** keeps a list
+even payment for all your cards, one step at a time, and those same amounts
+are buttons when you pay a card: the minimum, then a little more each time.
+**Spending** under each card, in that card's own colour, opens everything that
+went on it this pay period - by place or by day, and back through the months.
+**Paid off** keeps a list
 of every debt you finished. The **Debt PDF** has it all: cards, loans, plans,
 what went on each card and a month-by-month count.
 
 **Invest** - any investment account (TFSA, RRSP, FHSA, crypto, anything) with
 its value over time, a PDF for each one, goals with a target and a date, and
 your net worth (and a line of it over time). Own shares? List them in
-`holdings.csv` and each one shows with its price.
+`holdings.csv` and each one shows with its price. Bought or sold some? Open
+it and tap **+ Bought** or **- Sold**: the shares, the cash, the dividends and
+what they cost you all follow, and one Undo takes it back.
 
 **Health** - your medications in **groups** - morning and night, plus your own
 (afternoon, with lunch, bedtime - any name, day, night or any time) - each with one-tap
@@ -77,8 +84,9 @@ stock counter, **your own notes** (what happened, any day and hour), and a
 
 **Also**
 - **Three home-screen widgets**, all scrolling, and they keep up by themselves:
-  *Money* (left now, the four quick buttons, the next bill, the lowest point,
-  your credit scores with + New score),
+  *Money* (what your main account has now, still to come, still to pay, the four
+  quick buttons, the next bill, after the bills, your credit scores with
+  + New score),
   *Pills* (every group with a big Take button, blood pressure, heart rate,
   temperature, what to order) and *Investments* (the total and its line over
   time, every holding - and each copy shows the account you pick, so put one
